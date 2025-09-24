@@ -12,6 +12,14 @@ Bu yöntem ile ortam daha hızlı ve sorunsuz kurulabilir.
 1. [Miniconda](https://docs.conda.io/en/latest/miniconda.html) veya [Anaconda](https://www.anaconda.com/download) bilgisayarınıza kurulu olmalıdır.  
 2. Aşağıdaki içeriği `conda_install.bat` adıyla kaydedin:  
 
+3. Bu dosyayı mutlaka Anaconda Prompt içinde çalıştırın.
+(Windows Komut İstemi veya PowerShell yerine Anaconda Prompt kullanmanız gerekir.)
+
+4. Kurulum tamamlandığında ortamı şu şekilde aktifleştirebilirsiniz:
+
+`conda activate hsaf_training`
+
+
 ```bat
 @echo off
 REM ===========================
@@ -22,19 +30,24 @@ REM Create environment (only conda-forge channel)
 conda create -y -n hsaf_training -c conda-forge python=3.10
 
 REM Install core scientific stack
-call conda install -y -n hsaf_training -c conda-forge numpy pandas matplotlib xarray netcdf4 cfgrib rioxarray h5py
+call conda install -y -n hsaf_training -c conda-forge ^
+    numpy pandas matplotlib xarray netcdf4 cfgrib rioxarray h5py
 
 REM Install GIS / Remote sensing packages
-call conda install -y -n hsaf_training -c conda-forge rasterio gdal shapely ipyleaflet geopandas
+call conda install -y -n hsaf_training -c conda-forge ^
+    rasterio gdal shapely ipyleaflet geopandas
 
 REM Install visualization tools
-call conda install -y -n hsaf_training -c conda-forge bokeh ipywidgets
+call conda install -y -n hsaf_training -c conda-forge ^
+    bokeh ipywidgets
 
 REM Install Jupyter environment
-call conda install -y -n hsaf_training -c conda-forge jupyterlab notebook
+call conda install -y -n hsaf_training -c conda-forge ^
+    jupyterlab notebook
 
 REM Install utilities
-call conda install -y -n hsaf_training -c conda-forge tqdm pip
+call conda install -y -n hsaf_training -c conda-forge ^
+    tqdm pip
 
 echo.
 echo ======================================
