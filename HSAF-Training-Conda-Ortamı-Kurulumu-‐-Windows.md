@@ -22,41 +22,25 @@ Bu yöntem ile ortam daha hızlı ve sorunsuz kurulabilir.
 
 ```bat
 @echo off
-REM ===========================
-REM Conda environment installer
-REM ===========================
-
-REM Create environment (only conda-forge channel)
+REM Create new environment
 conda create -y -n hsaf_training -c conda-forge python=3.10
 
 REM Install core scientific stack
-call conda install -y -n hsaf_training -c conda-forge ^
-    numpy pandas matplotlib xarray netcdf4 cfgrib rioxarray h5py
+conda run -n hsaf_training conda install -y -c conda-forge numpy pandas matplotlib xarray netcdf4 cfgrib rioxarray
 
 REM Install GIS / Remote sensing packages
-call conda install -y -n hsaf_training -c conda-forge ^
-    rasterio gdal shapely ipyleaflet geopandas
+conda run -n hsaf_training conda install -y -c conda-forge rasterio gdal shapely ipyleaflet geopandas
 
 REM Install visualization tools
-call conda install -y -n hsaf_training -c conda-forge ^
-    bokeh ipywidgets
+conda run -n hsaf_training conda install -y -c conda-forge bokeh ipywidgets
 
 REM Install Jupyter environment
-call conda install -y -n hsaf_training -c conda-forge ^
-    jupyterlab notebook
+conda run -n hsaf_training conda install -y -c conda-forge jupyterlab notebook
 
 REM Install utilities
-call conda install -y -n hsaf_training -c conda-forge ^
-    tqdm pip
+conda run -n hsaf_training conda install -y -c conda-forge tqdm pip
 
 echo.
-echo ======================================
-echo Installation completed successfully!
-echo To activate the environment, run:
+echo Installation completed! Activate later with:
 echo   conda activate hsaf_training
-echo.
-echo If 'conda activate' does not work,
-echo please run 'conda init' once, close
-echo and reopen the terminal.
-echo ======================================
 pause
