@@ -25,11 +25,11 @@ Bu yöntem ile ortam daha hızlı ve sorunsuz kurulabilir.
 REM Create new environment
 conda create -y -n hsaf_training -c conda-forge python=3.10
 
+REM Install GIS / Remote sensing packages
+conda run -n hsaf_training conda install -y -c conda-forge gdal rasterio shapely ipyleaflet geopandas
+
 REM Install core scientific stack
 conda run -n hsaf_training conda install -y -c conda-forge numpy pandas matplotlib xarray netcdf4 cfgrib rioxarray
-
-REM Install GIS / Remote sensing packages
-conda run -n hsaf_training conda install -y -c conda-forge rasterio gdal shapely ipyleaflet geopandas
 
 REM Install visualization tools
 conda run -n hsaf_training conda install -y -c conda-forge bokeh ipywidgets
