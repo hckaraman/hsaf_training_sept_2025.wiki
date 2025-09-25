@@ -27,17 +27,9 @@ conda create -y -n hsaf_training -c conda-forge python=3.10
 
 REM Install GIS / Remote sensing packages
 conda run -n hsaf_training conda install -y -c conda-forge gdal rasterio shapely ipyleaflet geopandas
-
-REM Install core scientific stack
 conda run -n hsaf_training conda install -y -c conda-forge numpy pandas matplotlib xarray netcdf4 cfgrib rioxarray
-
-REM Install Jupyter environment
 conda run -n hsaf_training conda install -y -c conda-forge jupyterlab notebook
-
-REM Install visualization tools
 conda run -n hsaf_training conda install -y -c conda-forge bokeh ipywidgets
-
-REM Install utilities
 conda run -n hsaf_training conda install -y -c conda-forge tqdm pip
 
 echo.
